@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contactless QR Menu — Hotellexa</title>
+    <meta
+      name="description"
+      content="Reduce printing costs and increase hygiene with Hotellexa’s QR Code Digital Menu. Easy updates, beautiful images, instant ordering and UPI payments."
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+
+    <style>
+      :root {
+        --bg-0: #071226;
+        --bg-1: #081226;
+        --surface: rgba(255, 255, 255, 0.03);
+        --muted: rgba(255, 255, 255, 0.72);
+        --accent: #00d1b2;
+        --accent-2: #00a896;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+        background: linear-gradient(180deg, #061021 0%, #071226 55%);
+        color: #fff;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      header {
+        padding: 18px 24px;
+      }
+      .brand {
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+      }
+
+      .hero {
+        padding: 64px 0;
+      }
+      .hero .lead {
+        color: var(--muted);
+        max-width: 46rem;
+      }
+
+      /* Buttons */
+      .btn-action {
+        background: linear-gradient(90deg, var(--accent-2), var(--accent));
+        border: none;
+        color: #021018;
+        box-shadow: 0 8px 24px rgba(2, 13, 15, 0.35);
+      }
+      .btn-action:active,
+      .btn-action:focus {
+        box-shadow: 0 6px 18px rgba(2, 13, 15, 0.25);
+      }
+      .btn-outline-light {
+        border-color: rgba(255, 255, 255, 0.12);
+        color: var(--muted);
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+      }
+
+      /* Card */
+      .qr-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 16px;
+        padding: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        box-shadow: 0 20px 40px rgba(2, 6, 23, 0.6);
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease;
+        backdrop-filter: blur(6px);
+      }
+      .qr-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 30px 60px rgba(2, 10, 25, 0.7);
+      }
+
+      .qr-card .text-accent {
+        color: var(--accent);
+      }
+
+      /* QR placeholder */
+      .qr-preview {
+        width: 84px;
+        height: 84px;
+        background: #fff;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.5);
+      }
+
+      .menu-preview {
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          rgba(255, 255, 255, 0.015)
+        );
+        padding: 18px;
+      }
+
+      .dish {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease;
+      }
+      .dish:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .dish img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .dish strong {
+        display: block;
+      }
+      .dish .small {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .price-badge {
+        color: #021018;
+        background: linear-gradient(90deg, var(--accent-2), var(--accent));
+        padding: 6px 10px;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+
+      .step-num {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(0, 209, 178, 0.14);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-weight: 800;
+        margin-right: 12px;
+      }
+
+      footer {
+        padding: 36px 0;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      @media (min-width: 992px) {
+        .hero {
+          padding: 84px 0;
+        }
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "QR Code Digital Menu — Hotellexa",
+        "description": "Contactless QR menu that opens a mobile-friendly ordering UI with images, customisations and UPI payments.",
+        "url": "https://hotellexa.com/features/qr-menu.html"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="d-flex align-items-center justify-content-between container">
+      <a href="../index.html" class="brand">← Hotellexa</a>
+      <nav>
+        <a href="../index.html#features" class="btn btn-sm btn-ghost me-2"
+          >Platform</a
+        >
+        <a href="../index.html#contact" class="btn btn-sm btn-action"
+          >Request Demo</a
+        >
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h1 class="display-6 fw-bold mb-3">
+            Contactless QR Code Digital Menu
+          </h1>
+          <p class="lead opacity-85">
+            Let guests scan a table QR, browse a beautiful live menu, customise
+            items, and pay securely — all in their browser.
+          </p>
+          <div class="d-flex gap-3 mt-4">
+            <a href="../features/qr-menu.html" class="btn btn-action btn-lg"
+              >Generate Table QR</a
+            >
+            <a
+              href="../features/qr-menu.html"
+              class="btn btn-outline-light btn-lg"
+              >See Demo</a
+            >
+          </div>
+          <div class="mt-4">
+            <h6 class="mb-2">Why restaurants love it</h6>
+            <ul class="small">
+              <li>Instant price or menu updates — no reprints.</li>
+              <li>High-conversion ordering with images and recommendations.</li>
+              <li>Host checkout, UPI payments, and order tracking built-in.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-6 mt-4 mt-lg-0" data-aos="zoom-in">
+          <div class="qr-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <small class="text-muted">Preview</small>
+                <h5 class="mb-0 fw-bold">QR Menu — Table 12</h5>
+              </div>
+              <div class="text-end">
+                <div
+                  style="
+                    width: 84px;
+                    height: 84px;
+                    background: #fff;
+                    display: inline-block;
+                    border-radius: 8px;
+                  "
+                >
+                  <!-- placeholder QR -->
+                  <svg
+                    width="84"
+                    height="84"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect width="84" height="84" fill="#fff" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-preview">
+              <div class="dish mb-3">
+                <img src="../assets/img/sample-dish.jpg" alt="Dish" />
+                <div>
+                  <div class="d-flex justify-content-between align-items-start">
+                    <strong>Paneer Butter Masala</strong>
+                    <span class="text-accent">₹199</span>
+                  </div>
+                  <div class="small text-muted">
+                    Creamy tomato gravy • Medium spice
+                  </div>
+                </div>
+              </div>
+
+              <div class="dish mb-3">
+                <img src="../assets/img/sample-dish-2.jpg" alt="Dish" />
+                <div>
+                  <div class="d-flex justify-content-between align-items-start">
+                    <strong>Masala Dosa</strong>
+                    <span class="text-accent">₹129</span>
+                  </div>
+                  <div class="small text-muted">
+                    Crispy dosa served with chutney
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="d-flex justify-content-between align-items-center mt-3"
+              >
+                <a class="btn btn-sm btn-outline-light" href="../index.html"
+                  >Back to site</a
+                >
+                <a class="btn btn-sm btn-action" href="../features/qr-menu.html"
+                  >Full QR Demo</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5">
+        <div class="row">
+          <div class="col-md-6" data-aos="fade-up">
+            <h4 class="fw-bold">How it works</h4>
+            <div class="mt-3">
+              <div class="mb-3 d-flex align-items-start">
+                <div class="step-num">1</div>
+                <div>
+                  <h6 class="mb-1">Place QR on tables</h6>
+                  <p class="small mb-0">
+                    Unique QR for every table or hotel — points to a live menu
+                    page linked to that table.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mb-3 d-flex align-items-start">
+                <div class="step-num">2</div>
+                <div>
+                  <h6 class="mb-1">Customers scan & order</h6>
+                  <p class="small mb-0">
+                    Menu loads in the phone browser, customers add items,
+                    customise, and submit — no app download.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start">
+                <div class="step-num">3</div>
+                <div>
+                  <h6 class="mb-1">Pay or host checkout</h6>
+                  <p class="small mb-0">
+                    Customers can pay with UPI QR or choose host-assisted
+                    checkout for combined dining bills.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+            <h4 class="fw-bold">Benefits for your business</h4>
+            <ul class="mt-3 small">
+              <li>
+                Reduce order errors — digital option selections reach the
+                kitchen directly.
+              </li>
+              <li>Increase AOV with recommended add-ons and images.</li>
+              <li>Export order reports and reconcile payments quickly.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p class="mb-1">
+          Ready to try QR ordering? Call
+          <a href="tel:8080028963" class="text-white text-decoration-none"
+            >80800 28963</a
+          >
+        </p>
+        <small>© 2026 Hotellexa • Restaurant Technology Pune</small>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 800, once: true });
+    </script>
+  </body>
+</html>

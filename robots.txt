@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block access to private folders (if you add any)
+Disallow: /admin/
+Disallow: /private/
+
+# Point to your sitemap
+Sitemap: https://hotellexa.com/sitemap.xml
